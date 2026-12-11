@@ -16,11 +16,6 @@ Windows 桌面客户端独立源码包。
 - `server/`：ComicBox Web / Docker 服务端源码
 - `docker-compose.yml`：服务器部署配置
 
-## 自动更新
-- 客户端已改为读取公开 HTTPS JSON 更新清单，不再直接访问 GitHub Releases。
-- Private GitHub 源码仓库不会影响客户端阅读功能；但必须先部署公开更新清单与安装包托管，自动更新才会启用。
-- 配置方法、安全边界和清单格式见 `UPDATE-HOSTING.md`。客户端不内置 GitHub Token。
-
 ## 注意
 本包从用户提供的 ComicBox-main 源码 ZIP 中拆分，未修改桌面端业务代码。
 尚未执行 Windows 环境安装、打包或运行验收。

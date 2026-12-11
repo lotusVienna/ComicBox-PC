@@ -61,7 +61,7 @@ def main():
                 QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No,
             )
             if answer == QMessageBox.StandardButton.Yes:
-                download_and_install(update)
+                download_and_install(update["url"])
                 app.quit()
         except Exception as exc:
             # Update checking is non-blocking and must never prevent reading.
