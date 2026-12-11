@@ -10,6 +10,7 @@ from .single_instance import SingleInstanceGuard
 
 from .reader import ComicReader
 from .updater import find_update, download_and_install
+from .version import VERSION
 
 
 def resource_path(relative_path: str) -> str:
@@ -57,7 +58,7 @@ def main():
             answer = QMessageBox.question(
                 window,
                 "发现新版本",
-                f"发现 ComicBox {update['version']}。\n是否下载并安装更新？",
+                f"发现 ComicBox 有新版本！\n当前版本：{VERSION}\n最新版本：{update['version']}\n\n是否现在下载并安装更新？",
                 QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No,
             )
             if answer == QMessageBox.StandardButton.Yes:
