@@ -2,9 +2,11 @@
 from __future__ import annotations
 
 import json
+import os
 import re
 import subprocess
 import tempfile
+import urllib.error
 import urllib.request
 from pathlib import Path
 
@@ -61,6 +63,8 @@ def download_and_install(url: str) -> None:
     update_dir.mkdir(parents=True, exist_ok=True)
     installer = update_dir / RELEASE_ASSET_NAME
     installer.write_bytes(data)
+
+    # Inno Setup installer. /SILENT keeps the update flow inside the app.
     subprocess.Popen(
         [str(installer), "/SILENT", "/CLOSEAPPLICATIONS", "/RESTARTAPPLICATIONS"],
         close_fds=True,
